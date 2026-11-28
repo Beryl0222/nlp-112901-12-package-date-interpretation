@@ -1,0 +1,154 @@
+{
+  "format": 1,
+  "records": [
+    {
+      "id": "r01",
+      "kind": "brand-brief",
+      "namespace": "brand",
+      "received_order": 1,
+      "title": "旧瓶说明",
+      "text": "橘汽大瓶 A 批按生产日起9个月理解。瓶签日期见瓶盖点码，年在前。盒装标签用于门店轮换。",
+      "references": []
+    },
+    {
+      "id": "r02",
+      "kind": "brand-brief",
+      "namespace": "brand",
+      "received_order": 2,
+      "title": "新瓶说明",
+      "text": "橘汽大瓶 B 批开始用到期日 E 字样，A 批未换。开盖后冷藏建议七天，不改变未开封期限。",
+      "references": [
+        "r01"
+      ]
+    },
+    {
+      "id": "r03",
+      "kind": "transcription",
+      "namespace": "store-a",
+      "received_order": 3,
+      "title": "门店甲转写",
+      "text": "瓶身 A1 橘汽大瓶，生产日见盖。外箱仓储写11/07到店前七日。瓶盖 P261108。",
+      "references": []
+    },
+    {
+      "id": "r04",
+      "kind": "transcription",
+      "namespace": "store-a",
+      "received_order": 4,
+      "title": "门店甲另一箱",
+      "text": "瓶签 B1 橘汽大瓶，保质九个月，到期日见瓶盖。盖顶 E270810。另有可疑印字 E270801。",
+      "references": []
+    },
+    {
+      "id": "r05",
+      "kind": "transcription",
+      "namespace": "store-b",
+      "received_order": 5,
+      "title": "门店乙转写",
+      "text": "橘汽小瓶同样印 B1，盖顶 10/08/27，瓶签没看到日期格式。开封建议七日。",
+      "references": []
+    },
+    {
+      "id": "r06",
+      "kind": "purchase",
+      "namespace": "store-a",
+      "received_order": 6,
+      "title": "两次购入",
+      "text": "订单 P11 是大瓶 A1，P12 是大瓶 B1。P12 与门店乙同日到货，供应渠道不同。",
+      "references": [
+        "r03",
+        "r04",
+        "r05"
+      ]
+    },
+    {
+      "id": "r07",
+      "kind": "receipt",
+      "namespace": "store-a",
+      "received_order": 7,
+      "title": "客服答复 A",
+      "text": "对 P11 提到建议七日，说明的是开封后，没有承诺销售截止。",
+      "references": [
+        "r01",
+        "r03",
+        "r06"
+      ]
+    },
+    {
+      "id": "r08",
+      "kind": "receipt",
+      "namespace": "store-a",
+      "received_order": 8,
+      "title": "客服答复 B",
+      "text": "对 P12 把建议七日当作未开瓶销售截止，发给两位顾客。门店核验员已对冲突的批次划定复核范围。",
+      "references": [
+        "r02",
+        "r04",
+        "r06"
+      ]
+    },
+    {
+      "id": "r09",
+      "kind": "confirmation",
+      "namespace": "store-a",
+      "received_order": 9,
+      "title": "品牌后补照片转写",
+      "text": "仅大瓶 B1 的 E270810 是到期日。旧版外箱曾有仓储轮换字样。",
+      "references": [
+        "r02",
+        "r04"
+      ]
+    },
+    {
+      "id": "r10",
+      "kind": "correction",
+      "namespace": "store-b",
+      "received_order": 10,
+      "title": "小瓶批号校订",
+      "text": "照片确认为小瓶 X1，标签虽同色但没有大瓶说明。",
+      "references": [
+        "r05"
+      ]
+    },
+    {
+      "id": "r11",
+      "kind": "status",
+      "namespace": "store-a",
+      "received_order": 11,
+      "title": "门店甲后续",
+      "text": "对已确认待核范围仍保留在店内处理。售货员只收到针对 P11 的答复确认。",
+      "references": [
+        "r07",
+        "r08"
+      ]
+    },
+    {
+      "id": "r12",
+      "kind": "transfer",
+      "namespace": "store-a",
+      "received_order": 12,
+      "title": "补货流转号 H-12",
+      "text": "甲从乙接一箱未拆小瓶和一箱橘汽大瓶。有一箱暂记 B1 或 X1，尚待乙确认是哪个箱。",
+      "references": [
+        "r04",
+        "r05",
+        "r06",
+        "r10"
+      ]
+    },
+    {
+      "id": "r13",
+      "kind": "receipt",
+      "namespace": "store-b",
+      "received_order": 13,
+      "title": "乙查看流转后确认",
+      "text": "小瓶 X1 已移至甲店且未销售。甲的大瓶 B1 不在该次流转，两瓶已从独立销售记录查出。",
+      "references": [
+        "r06",
+        "r08",
+        "r10",
+        "r12"
+      ]
+    }
+  ]
+}
