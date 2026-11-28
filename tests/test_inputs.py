@@ -26,12 +26,15 @@ class InputPackageTests(unittest.TestCase):
 
     def test_referenced_text_can_be_read_verbatim(self):
         records = {item["id"]: item for item in read_records(PACKAGE)}
-        self.assertGreaterEqual(set(records), {'r13', 'r12'})
-        self.assertIn('r12', records['r13']["references"])
-        self.assertIn('我的小瓶仍封着', records['r13']["text"])
+        excerpts = [('r14', 'r10', '发现后48小时内'), ('r18', 'r15', '仍等待家甲见证人'), ('r17', 'r16', '只核小瓶')]
+        for record_id, reference, excerpt in excerpts:
+            with self.subTest(record=record_id):
+                self.assertIn(reference, records[record_id]["references"])
+                self.assertIn(excerpt, records[record_id]["text"])
+        record_id = "r14"
         process = subprocess.run(
-            [sys.executable, "inspect_inputs.py", str(PACKAGE), "--record", 'r13'],
+            [sys.executable, "inspect_inputs.py", str(PACKAGE), "--record", record_id],
             check=True, capture_output=True, text=True, encoding="utf-8",
             cwd=PACKAGE.parents[1],
         )
-        self.assertEqual(json.loads(process.stdout), records['r13'])
+        self.assertEqual(json.loads(process.stdout), records[record_id])
